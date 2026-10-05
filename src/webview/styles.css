@@ -15,7 +15,7 @@
 }
 
 * { box-sizing: border-box; }
-html, body { height: 100%; margin: 0; padding: 0; }
+html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
 body {
   font-family: var(--vscode-font-family);
   font-size: var(--vscode-font-size, 13px);
@@ -52,6 +52,7 @@ kbd {
 /* ---- Transcript ---- */
 
 .scroller { flex: 1; overflow-y: auto; overflow-x: hidden; }
+.dock { min-width: 0; }
 .transcript, .working {
   max-width: 880px;
   margin: 0 auto;
@@ -92,7 +93,8 @@ kbd {
 .md code {
   font-family: var(--mono);
   font-size: 0.92em;
-  background: var(--vscode-textCodeBlock-background);
+  color: var(--vscode-textPreformat-foreground, inherit);
+  background: var(--vscode-textPreformat-background, var(--vscode-textCodeBlock-background));
   border-radius: 4px;
   padding: 1px 4px;
 }
@@ -108,7 +110,7 @@ kbd {
   background: var(--vscode-textCodeBlock-background);
 }
 .codeblock pre { margin: 0; padding: 8px 10px; overflow-x: auto; font-family: var(--mono); font-size: var(--vscode-editor-font-size, 12px); line-height: 1.45; }
-.codeblock pre code { background: none; padding: 0; font-size: inherit; }
+.codeblock pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
 .icon-btn {
   border: none; background: none; padding: 2px; border-radius: 4px; color: var(--muted);
   display: inline-flex; opacity: 0.6; transition: opacity 120ms;
@@ -241,7 +243,7 @@ a.tool-subject:hover { text-decoration: underline; text-underline-offset: 2px; }
   list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 6px;
   align-items: flex-start; font-size: 12px; color: var(--muted);
 }
-.tips li { display: flex; align-items: center; gap: 3px; white-space: nowrap; }
+.tips li { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
 .tips li kbd:last-of-type { margin-right: 6px; }
 .loading-bar {
   width: 140px; height: 2px; margin-top: 12px; border-radius: 1px; overflow: hidden; position: relative;
@@ -346,7 +348,7 @@ a.tool-subject:hover { text-decoration: underline; text-underline-offset: 2px; }
 .chip-x { border: none; background: none; padding: 0 2px; border-radius: 3px; display: inline-flex; color: var(--muted); }
 .chip-x:hover { color: var(--vscode-foreground); background: var(--vscode-toolbar-hoverBackground); }
 
-.toolbar { display: flex; align-items: center; gap: 2px; padding: 4px 6px 6px; min-width: 0; }
+.toolbar { display: flex; align-items: center; gap: 2px; padding: 4px 6px 6px; min-width: 0; overflow: hidden; }
 .chip-btn {
   display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 12px;
   border: none; background: transparent; color: var(--muted); font-size: 12px; min-width: 0; flex: none;
@@ -356,7 +358,7 @@ a.tool-subject:hover { text-decoration: underline; text-underline-offset: 2px; }
 .chip-btn .codicon { font-size: 13px; }
 .mode[data-mode="accept_edits"] { color: var(--vscode-textLink-foreground); }
 .mode[data-mode="dont_ask"] { color: var(--warn); }
-.editor-chip { flex: 0 0 auto; }
+.editor-chip { flex: 0 1 auto; min-width: 0; }
 .editor-chip > span:not(.codicon) { font-family: var(--mono); max-width: 18ch; }
 .editor-chip.off { opacity: 0.6; text-decoration: line-through; }
 .model { flex: 0 1 auto; min-width: 0; }
@@ -366,6 +368,9 @@ a.tool-subject:hover { text-decoration: underline; text-underline-offset: 2px; }
   .usage { display: none; }
   .mode > span:not(.codicon) { display: none; }
   .mode { padding: 0 6px; }
+}
+@container (max-width: 240px) {
+  .model { display: none; }
 }
 .usage { font-size: 11px; color: var(--muted); padding: 0 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .usage.warn { color: var(--warn); }

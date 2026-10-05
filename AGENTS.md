@@ -14,7 +14,13 @@ VS Code extension that drives the local Hermes Agent through `hermes acp` (Agent
 - `node scripts/probe.mjs "<prompt>" --cwd DIR [--deny] [--load ID] [--cancel-after MS]` prints every ACP frame.
 - UI: launch an isolated VS Code with CDP (clear `ELECTRON_RUN_AS_NODE` first or Code.exe runs as Node):
   `Code.exe --user-data-dir=<tmp> --extensions-dir=<tmp> --remote-debugging-port=9333 --extensionDevelopmentPath=<repo> <folder>`,
-  then `node scripts/cdp.mjs command|keys|click|eval|shot`. Webview DOM lives in `#active-frame` inside the `vscode-webview` iframe target.
+  then `node scripts/cdp.mjs command|keys|click|drag|eval|shot`. Webview DOM lives in `#active-frame` inside the `vscode-webview` iframe target.
+  `scripts/resize-window.ps1 -Profile <user-data-dir name>` sizes that window for screenshots.
+
+## Docs
+
+User docs live in `docs/` (README links them from tables). Screenshots in `docs/images/` come from a real Hermes run in an isolated
+profile; regenerate them rather than editing. Keep `docs/troubleshooting.md#known-limitations` current when behavior changes.
 
 ## Hermes ACP facts this code relies on
 
