@@ -1,0 +1,242 @@
+{
+  "name": "hermes-vscode",
+  "displayName": "Hermes Agent for VS Code",
+  "description": "Chat with your local Hermes Agent in VS Code: streaming replies, tool activity, approvals, diff review, and session history.",
+  "version": "0.1.0",
+  "publisher": "hermes-agent",
+  "license": "MIT",
+  "type": "module",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "keywords": [
+    "hermes",
+    "agent",
+    "acp",
+    "nous research",
+    "ai"
+  ],
+  "main": "./dist/extension.cjs",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "hermes",
+          "title": "Hermes Agent",
+          "icon": "media/hermes-glyph.svg"
+        }
+      ]
+    },
+    "views": {
+      "hermes": [
+        {
+          "type": "webview",
+          "id": "hermes.chat",
+          "name": "Chat",
+          "icon": "media/hermes-glyph.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "hermes.openInTab",
+        "title": "Open in New Tab",
+        "category": "Hermes",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "hermes.focus",
+        "title": "Focus Chat Input",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.blur",
+        "title": "Return Focus to Editor",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.newChat",
+        "title": "New Chat",
+        "category": "Hermes",
+        "icon": "$(add)"
+      },
+      {
+        "command": "hermes.history",
+        "title": "Resume Past Session…",
+        "category": "Hermes",
+        "icon": "$(history)"
+      },
+      {
+        "command": "hermes.addSelection",
+        "title": "Add Selection to Chat",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.acceptEdit",
+        "title": "Accept Proposed Edit",
+        "category": "Hermes",
+        "icon": "$(check)"
+      },
+      {
+        "command": "hermes.rejectEdit",
+        "title": "Reject Proposed Edit",
+        "category": "Hermes",
+        "icon": "$(close)"
+      },
+      {
+        "command": "hermes.restart",
+        "title": "Restart Hermes",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.showLogs",
+        "title": "Show Logs",
+        "category": "Hermes"
+      },
+      {
+        "command": "hermes.sidebar.newChat",
+        "title": "New Chat",
+        "category": "Hermes",
+        "icon": "$(add)"
+      },
+      {
+        "command": "hermes.sidebar.history",
+        "title": "Resume Past Session",
+        "category": "Hermes",
+        "icon": "$(history)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "hermes.sidebar.newChat",
+          "when": "view == hermes.chat",
+          "group": "navigation@1"
+        },
+        {
+          "command": "hermes.sidebar.history",
+          "when": "view == hermes.chat",
+          "group": "navigation@2"
+        },
+        {
+          "command": "hermes.openInTab",
+          "when": "view == hermes.chat",
+          "group": "navigation@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "hermes.acceptEdit",
+          "when": "hermes.reviewingEdit && resourceScheme == hermes-proposed",
+          "group": "navigation@1"
+        },
+        {
+          "command": "hermes.rejectEdit",
+          "when": "hermes.reviewingEdit && resourceScheme == hermes-proposed",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "hermes.addSelection",
+          "when": "editorHasSelection",
+          "group": "hermes@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "hermes.acceptEdit",
+          "when": "hermes.reviewingEdit"
+        },
+        {
+          "command": "hermes.rejectEdit",
+          "when": "hermes.reviewingEdit"
+        },
+        {
+          "command": "hermes.blur",
+          "when": "false"
+        },
+        {
+          "command": "hermes.sidebar.newChat",
+          "when": "false"
+        },
+        {
+          "command": "hermes.sidebar.history",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "hermes.focus",
+        "key": "ctrl+escape",
+        "mac": "cmd+escape",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "hermes.blur",
+        "key": "ctrl+escape",
+        "mac": "cmd+escape",
+        "when": "!editorTextFocus && hermes.chatFocused"
+      },
+      {
+        "command": "hermes.openInTab",
+        "key": "ctrl+shift+escape",
+        "mac": "cmd+shift+escape"
+      },
+      {
+        "command": "hermes.addSelection",
+        "key": "alt+k",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "hermes.acceptEdit",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "hermes.reviewingEdit && resourceScheme == hermes-proposed"
+      }
+    ],
+    "configuration": {
+      "title": "Hermes Agent",
+      "properties": {
+        "hermes.path": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Path to the `hermes` launcher. Leave empty to find it on `PATH` or in the default install location."
+        },
+        "hermes.openDiffOnEditApproval": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open a side-by-side diff editor when Hermes asks to edit a file."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p src/webview",
+    "test": "node --test \"test/*.test.ts\"",
+    "package": "npm run typecheck && npm run build -- --production && vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "22.18.0",
+    "@types/vscode": "1.95.0",
+    "@vscode/codicons": "0.0.45",
+    "@vscode/vsce": "4.0.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "marked": "18.0.14"
+  }
+}

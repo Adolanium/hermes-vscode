@@ -1,0 +1,9 @@
+**
+!dist/**
+!media/icon.png
+!media/hermes-glyph.svg
+!licenses/**
+!package.json
+!README.md
+!LICENSE
+!THIRD-PARTY-NOTICES.md
