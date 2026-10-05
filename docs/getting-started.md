@@ -21,6 +21,8 @@ You do not need an account, an API key, or a separate model configuration for th
 1. Download `hermes-vscode-<version>.vsix` from the [latest release](https://github.com/Adolanium/hermes-vscode/releases/latest).
 2. In VS Code, open the Extensions view. Choose **… › Install from VSIX…** and select the file.
 
+Do not double-click the `.vsix` file. On Windows with Visual Studio installed, that opens the Visual Studio installer, which fails with *One or more extensions are for Visual Studio Code*.
+
 You can also install it from a terminal:
 
 ```sh

@@ -35,7 +35,7 @@ Hermes does the work. The extension starts the Hermes Agent already installed on
 | 1. Check Hermes | 2. Install the extension | 3. Open the chat |
 |---|---|---|
 | Run `hermes acp --check`. It should print `Hermes ACP check OK`. | Download the `.vsix` from [Releases](https://github.com/Adolanium/hermes-vscode/releases/latest). Choose **Extensions › … › Install from VSIX…**. | Open a folder and click the Hermes icon in the activity bar. |
-| New to Hermes? Install it and run `hermes model` first. | Or run `code --install-extension hermes-vscode-0.1.0.vsix`. | Ask a question, or describe a change. |
+| New to Hermes? Install it and run `hermes model` first. | Or run `code --install-extension hermes-vscode-0.1.0.vsix`. Don't double-click the file; Windows opens it in Visual Studio. | Ask a question, or describe a change. |
 
 The [getting started guide](docs/getting-started.md) covers requirements, finding the Hermes launcher, and first-run problems.
 
