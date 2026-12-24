@@ -12,7 +12,7 @@ This guide installs the extension and connects it to the Hermes Agent on your co
   hermes acp --check
   ```
 
-  The command should print `Hermes ACP check OK`. If it fails, install the ACP extra. See Hermes' [ACP documentation](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/acp.md).
+  The command should print `Hermes ACP check OK`. If it fails, install the ACP extra. See Hermes' [ACP documentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/acp).
 
 You do not need an account, an API key, or a separate model configuration for the extension. It uses the providers you set up in Hermes.
 
